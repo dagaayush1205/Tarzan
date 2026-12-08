@@ -3,7 +3,7 @@
 #include <zephyr/drivers/adc.h>
 #include <zephyr/drivers/sensor.h>
 
-int read_sensor_values(struct gpio_dt_spec dev , int& data){
+int read_sensor_values(struct gpio_dt_spec dev, int *data){
   int j;
   uint32_t start=0;
   for(int i=0;i<5;i++){

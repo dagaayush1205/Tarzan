@@ -72,11 +72,16 @@ static const struct gpio_dt_spec sbus_status_led =
 const struct pwm_dt_spec error_led = PWM_DT_SPEC_GET(DT_ALIAS(pwm_led0));
 
 /* DT spec for bio sensors */
-static const struct adc_channel_cfg no2_cfg = ADC_CHANNEL_CFG_DT(DT_ALIAS(bio_sensor1));
-static const struct adc_channel_cfg mq2_cfg = ADC_CHANNEL_CFG_DT(DT_ALIAS(bio_sensor2));
-static const struct adc_channel_cfg mq8_cfg = ADC_CHANNEL_CFG_DT(DT_ALIAS(bio_sensor3));
-static const struct adc_channel_cfg voc_cfg = ADC_CHANNEL_CFG_DT(DT_ALIAS(bio_sensor4));
-static const struct adc_channel_cfg soil_cfg = ADC_CHANNEL_CFG_DT(DT_ALIAS(bio_sensor5));
+#define NO2_NODE DT_ALIAS(bio_sensor1)
+#define MQ2_NODE DT_ALIAS(bio_sensor2)
+#define MQ8_NODE DT_ALIAS(bio_sensor3)
+#define VOC_NODE DT_ALIAS(bio_sensor4)
+#define SOIL_NODE DT_ALIAS(bio_sensor5)
+static const struct adc_channel_cfg no2_cfg = ADC_CHANNEL_CFG_DT(NO2_NODE);
+static const struct adc_channel_cfg mq2_cfg = ADC_CHANNEL_CFG_DT(MQ2_NODE);
+static const struct adc_channel_cfg mq8_cfg = ADC_CHANNEL_CFG_DT(MQ8_NODE);
+static const struct adc_channel_cfg voc_cfg = ADC_CHANNEL_CFG_DT(VOC_NODE);
+static const struct adc_channel_cfg soil_cfg = ADC_CHANNEL_CFG_DT(SOIL_NODE);
 static const struct device *adc1_dev = DEVICE_DT_GET(DT_ALIAS(sensors14_channel));
 static const struct device *adc2_dev = DEVICE_DT_GET(DT_ALIAS(sensors5_channel));
 static const struct gpio_dt_spec dht_sensor =

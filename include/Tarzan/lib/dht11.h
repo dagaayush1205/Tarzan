@@ -4,7 +4,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/adc.h>
 
-int read_sensor_values(struct gpio_dt_spec device, int arr[5]);
+int read_sensor_values(struct gpio_dt_spec device, int *data);
 int32_t read_adc_mv(const struct device *adc_dev,
                            const struct adc_channel_cfg *cfg, uint16_t vref_mv,
                            uint8_t resolution);
